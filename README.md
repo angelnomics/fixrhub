@@ -1,16 +1,10 @@
-# FixrHub – Kenya job marketplace
+# FixrHub – Kenya job marketplace (Supabase version)
 
-Open the `fixrhub` folder in VS Code, install the **Live Server** extension, right-click `index.html` and choose **Open with Live Server**.
+Run: open this folder in VS Code, right-click `index.html`, choose **Open with Live Server**.
 
-```
-fixrhub/
-  index.html  jobs.html  job.html  post-job.html  professionals.html  categories.html
-  how-it-works.html  login.html  register.html  dashboard.html  messages.html
-  profile.html  user.html  about.html
-  css/style.css
-  js/app.js
-```
+Data, login and security now live in Supabase (project "FixrHub"). The two public connection values are at the top of `js/app.js`.
 
-Demo logins (password for demo users is `demo1234`): client@demo.ke, seeker@demo.ke, admin@fixrhub.co.ke (password `admin123`).
+Supabase dashboard settings: Authentication > Sign In / Providers > Email: turn **Confirm email** off while testing. Authentication > URL Configuration: set Site URL to https://fixrhub.vercel.app.
 
-Data is stored in the browser (localStorage), so it is a working demo, not a shared database. To reset the demo data, clear the site data in your browser.
+To make yourself admin, register normally, then ask Claude to promote your email, or run in the Supabase SQL editor:
+update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'YOUR-EMAIL');
